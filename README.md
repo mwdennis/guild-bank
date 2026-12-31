@@ -42,4 +42,4 @@ The app reads the addon's saved file and writes the addon's `Inbox.lua`. It does
 - Addon tests, which run the addon in a small simulation of the game: `lua5.1 spec/addon_spec.lua`
 - Lint: `luacheck .`
 - Windows app: `dotnet build app -c Release`
-- Release: push a tag such as `v0.1.0`. GitHub builds both downloads and attaches them to a release.
+- Release: on GitHub, go to **Releases → Draft a new release**, create a new tag such as `v0.1.0` on `main`, and publish. GitHub builds both downloads and attaches them a few minutes later.

@@ -9,6 +9,7 @@
     <Version>0.1.0</Version>
     <Product>Guild Bank Sync</Product>
     <Company>Men with Fancy Hats</Company>
+    <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>

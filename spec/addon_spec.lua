@@ -158,11 +158,37 @@ test("trades: recorded only when completed, and only to the right person", funct
   eq("Some Thief", events(db, "trade")[1].to); eq(0, #events(db, "trade")[1].alloc); eq(1, #ns.Requests())
 end)
 
+test("a delivery offers a reload, and only OK does it", function()
+  local second = { id = 13, to = "Bram Oak", items = { potions(5) } }
+  local inbox = claimed({ potions(5) })
+  table.insert(inbox.claimed, second)
+  local G, ns = start(inbox)
+  local popup = G.env.StaticPopupDialogs.GUILDBANKSYNC_RELOAD
+  G.openBank(); G.run(5); ns.Deliver.TakeFromBank(12); G.run(10); ns.Deliver.TakeFromBank(13); G.run(10); G.closeBank()
+  eq(nil, G.popup, "popup before delivering")
+  G.startTrade("Meg Ember"); ns.Deliver.FillTrade(12); G.run(5); G.finishTrade(false); G.run(1)
+  eq(nil, G.popup, "popup after a cancelled trade")
+  G.startTrade("Meg Ember"); ns.Deliver.FillTrade(12); G.run(5); G.finishTrade(true); G.run(1)
+  eq(true, G.popup.text:find("Request #12 delivered to Meg Ember", 1, true) ~= nil)
+  eq(true, G.popup.text:find("for 1 request.", 1, true) ~= nil, "mentions the other request")
+  G.openMail(); ns.Deliver.FillMail(13); G.run(10); G.env.SendMail("Bram Oak", "", ""); G.run(1)
+  eq(true, G.popup.text:find("Request #13", 1, true) ~= nil); eq(nil, G.popup.text:find("still have", 1, true))
+  eq(0, G.reloads); eq(nil, popup.OnCancel)
+  popup.OnAccept(); eq(1, G.reloads)
+end)
+
+test("bank items delivered for a request the addon hasn't loaded yet still offer a reload", function()
+  local G, _, db = start(claimed({}))
+  G.openBank(); G.run(5); G.env.AutoStoreGuildBankItem(1, 7); G.run(5); G.closeBank()
+  G.startTrade("Lucy Phurr"); G.env.C_Container.PickupContainerItem(0, 1); G.env.ClickTradeButton(1); G.run(1); G.finishTrade(true); G.run(1)
+  eq(1, #events(db, "trade")); eq("GUILDBANKSYNC_RELOAD", G.popup.name)
+end)
+
 test("your own mail and trades are never recorded", function()
   local G, _, db = start(claimed({}))
   G.give("cloak", 1)
   G.startTrade("Friend"); G.env.C_Container.PickupContainerItem(0, 1); G.env.ClickTradeButton(1); G.run(1); G.finishTrade(true); G.run(1)
-  eq(0, #events(db))
+  eq(0, #events(db)); eq(nil, G.popup)
 end)
 
 test("after a reload, confirmed events are dropped and progress carries on", function()

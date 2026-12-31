@@ -10,9 +10,16 @@ There are two parts, because the game doesn't let addons contact websites:
 ## Install
 
 1. Unzip `GuildBankSync-addon.zip` into `World of Warcraft\_forever_\Interface\AddOns`, so you have `AddOns\GuildBankSync\GuildBankSync.toc`. Restart the game if it's running.
-2. Put `GuildBankSync.exe` anywhere you like and run it. It isn't signed, so Windows may warn you the first time: choose **More info → Run anyway**.
+2. Run `GuildBankSync-Setup.exe`. It isn't signed, so Windows may warn you: choose **More info → Run anyway**. It installs for your Windows account only and doesn't need administrator rights.
 3. In the app, check the World of Warcraft folder. Press **Get code**, copy the code from the website's Officers page, and press **Connect**.
-4. Tick **Start with Windows** if you want it always running. Closing the window leaves it next to the clock.
+
+Closing the app's window leaves it running next to the clock.
+
+**Updating:** run the new `GuildBankSync-Setup.exe` over the old version. Your settings are kept.
+
+**If you used a version without an installer** (0.1.2 or older): install this one, then delete your old `GuildBankSync.exe`. It stays connected.
+
+**Uninstalling:** remove Guild Bank Sync in Windows under **Settings → Apps**. That also deletes the app's settings, so you'd need a new code to connect again. To remove the addon, delete its folder from `AddOns`.
 
 ## Use
 
@@ -41,5 +48,5 @@ The app reads the addon's saved file and writes the addon's `Inbox.lua`. It does
 
 - Addon tests, which run the addon in a small simulation of the game: `lua5.1 spec/addon_spec.lua`
 - Lint: `luacheck .`
-- Windows app: `dotnet build app -c Release`
+- Windows app: `dotnet build app -c Release`, or `./app/build-installer.ps1` for the installer too
 - Release: on GitHub, go to **Releases → Draft a new release**, create a new tag such as `v0.1.0` on `main`, and publish. GitHub builds both downloads and attaches them a few minutes later.

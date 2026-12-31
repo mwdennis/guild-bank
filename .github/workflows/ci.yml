@@ -26,5 +26,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Build the Windows app
-        run: dotnet build app -c Release
+      - name: Build the Windows app and its installer
+        run: ./app/build-installer.ps1
+      - name: Install, update and uninstall it
+        run: ./app/test-installer.ps1

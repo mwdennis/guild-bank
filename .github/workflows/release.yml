@@ -1,6 +1,6 @@
 name: Release
 
-# Builds the addon zip and the Windows app for each new version tag, such as v0.1.0, and attaches
+# Builds the addon zip and the Windows app's installer for each new version tag, such as v0.1.0, and attaches
 # both to that version's GitHub release. Works whether the tag was pushed with git or made by
 # publishing a release on the GitHub website.
 on:
@@ -23,8 +23,7 @@ jobs:
         run: |
           $version = "${{ github.ref_name }}".TrimStart("v")
           (Get-Content GuildBankSync/GuildBankSync.toc) -replace '^## Version: .*', "## Version: $version" | Set-Content GuildBankSync/GuildBankSync.toc
-          dotnet build app -c Release -p:Version=$version
-          if ($LASTEXITCODE) { exit 1 }
+          ./app/build-installer.ps1 -Version $version
           Compress-Archive GuildBankSync GuildBankSync-addon.zip
       - name: Publish
         shell: pwsh
@@ -32,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ github.ref_name }}"
-          $files = "GuildBankSync-addon.zip", "app/bin/Release/net48/GuildBankSync.exe"
+          $files = "GuildBankSync-addon.zip", "app/bin/GuildBankSync-Setup.exe"
           $existing = gh release list --limit 100 --json tagName --jq '.[].tagName'
           if ($LASTEXITCODE) { exit 1 }
           if ($existing -contains $tag) { gh release upload $tag $files --clobber }

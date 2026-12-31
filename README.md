@@ -27,7 +27,7 @@ The game only saves and loads addon data on **/reload** and at login or logout, 
 3. At a mailbox, press **Fill mail** and check it, then press Send. Or open a trade with the member, press **Fill trade**, and accept as usual.
 4. Press **OK** when the addon offers to reload. The website then marks the request as delivered. With more to deliver, choose **Later** and reload once at the end.
 
-You can also move everything by hand; the addon still notices. `/gbs` opens the window at any time.
+You can also move everything by hand; the addon still notices. The minimap button or `/gbs` opens the window at any time. `/gbs minimap` hides or shows the button.
 
 If you hand items to a member's alt, the addon records it but can't tell it was for the request. Use **Mark delivered** on the website.
 

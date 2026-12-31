@@ -214,10 +214,44 @@ test("a damaged inbox is ignored", function()
   eq(0, #ns.Requests()); ns.UI.Show()
 end)
 
+test("the window opens by itself at the bank, a mailbox and a trade with the right member", function()
+  local places = {
+    bank = function(G) G.openBank() end,
+    mail = function(G) G.openMail() end,
+    trade = function(G) G.startTrade("Meg Ember") end,
+  }
+  local function shown(G) local w = rawget(G.env, "GuildBankSyncWindow"); return w ~= nil and w:IsShown() end
+  for name, go in pairs(places) do
+    local G = start(claimed({ potions(5) }))
+    eq(false, shown(G), name .. " before"); go(G); eq(true, shown(G), name)
+    G = start(claimed({}))
+    go(G); eq(false, shown(G), name .. " with nothing claimed")
+  end
+  local G = start(claimed({ potions(5) }))
+  G.startTrade("Some One"); eq(false, shown(G), "trade with someone else")
+end)
+
+test("the minimap button opens the window, sums things up, and can be hidden for good", function()
+  local G, ns, db = start(claimed({ potions(5) }))
+  local launcher, lines = G.minimap.launcher, {}
+  local tip = { AddLine = function(_, t) lines[#lines + 1] = t end, AddDoubleLine = function(_, a, b) lines[#lines + 1] = a .. "=" .. b end }
+  launcher.OnTooltipShow(tip)
+  eq(true, table.concat(lines, "|"):find("Claimed by you=1|Waiting for an officer=0|Not sent to the website yet=0", 1, true) ~= nil)
+  launcher.OnClick(); eq(true, G.env.GuildBankSyncWindow:IsShown())
+  launcher.OnClick(); eq(false, G.env.GuildBankSyncWindow:IsShown())
+  local slash = G.env.SlashCmdList.GUILDBANKSYNC
+  eq(true, G.minimap.shown); slash(" Minimap "); eq(false, G.minimap.shown)
+  local G2 = start(nil, { saved = G.save() }); eq(false, G2.minimap.shown, "still hidden after a reload")
+  slash("minimap"); eq(true, G.minimap.shown); eq(nil, db.minimap.hide)
+  slash("what"); eq(false, G.env.GuildBankSyncWindow:IsShown())
+  G2.minimap.launcher.OnTooltipShow(tip) -- not connected yet
+  eq(0, #ns.db.events)
+end)
+
 test("the window draws in every situation", function()
   local G, ns = start(claimed({ potions(5) }))
   ns.UI.Show(); G.openBank(); ns.UI.Refresh(); G.run(5); ns.UI.Refresh(); G.closeBank(); G.openMail(); G.startTrade("Meg Ember"); G.run(1)
-  G.env.SlashCmdList.GUILDBANKSYNC()
+  G.env.SlashCmdList.GUILDBANKSYNC("")
 end)
 
 print(("%d passed, %d failed"):format(passed, failed))

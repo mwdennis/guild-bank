@@ -169,7 +169,16 @@ function GuildBankSync_Toggle()
 end
 
 SLASH_GUILDBANKSYNC1, SLASH_GUILDBANKSYNC2 = "/gbs", "/guildbanksync"
-SlashCmdList.GUILDBANKSYNC = GuildBankSync_Toggle
+SlashCmdList.GUILDBANKSYNC = function(text)
+  local command = strtrim(text or ""):lower()
+  if command == "minimap" then
+    ns.Print(ns.Minimap.Toggle() and "Minimap button shown." or "Minimap button hidden. Type /gbs minimap to bring it back.")
+  elseif command == "" then
+    GuildBankSync_Toggle()
+  else
+    ns.Print("Type /gbs to open your requests, or /gbs minimap to show or hide the minimap button.")
+  end
+end
 
 ns.On("PLAYER_LOGIN", function()
   local claimed, open = #ns.Requests(), #(ns.inbox.open or {})

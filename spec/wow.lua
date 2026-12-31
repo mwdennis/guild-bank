@@ -189,6 +189,18 @@ function W.New(opts)
     GetItemInfo = function(l) return l:match("%[(.-)%]"), l, 1, 10, 5 end,
   }
 
+  -- the minimap button libraries
+  G.minimap = {}
+  local libs = {
+    ["LibDataBroker-1.1"] = { NewDataObject = function(_, _, o) G.minimap.launcher = o; return o end },
+    ["LibDBIcon-1.0"] = {
+      Register = function(_, _, _, saved) G.minimap.shown = not saved.hide end,
+      Show = function() G.minimap.shown = true end,
+      Hide = function() G.minimap.shown = false end,
+    },
+  }
+  E.LibStub = function(name) return libs[name] end
+
   -- bags and cursor
   local function sizeOf(bag) return bag == 0 and 16 or (bag == 1 and 4 or 0) end
   local function dropInBags(id, n)

@@ -4,12 +4,14 @@
 ## Author: Men with Fancy Hats
 ## Version: 0.1.0
 ## SavedVariables: GuildBankSyncDB
-## IconTexture: Interface\Icons\INV_Misc_Bag_10
+## IconTexture: Interface\AddOns\GuildBankSync\Media\GuildBankSync
 ## AddonCompartmentFunc: GuildBankSync_Toggle
 
+Libs\embeds.xml
 Inbox.lua
 Logic.lua
 Core.lua
 Bank.lua
 Deliver.lua
 UI.lua
+Minimap.lua

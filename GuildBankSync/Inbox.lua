@@ -1,0 +1,3 @@
+-- Rewritten by the Guild Bank Sync app on your PC. The game reads it at login and on /reload.
+local _, ns = ...
+ns.inboxData = ""

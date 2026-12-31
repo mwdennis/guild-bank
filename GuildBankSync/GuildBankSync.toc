@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: Guild Bank Sync
+## Notes: For officers: keeps the guild website's bank list up to date and helps deliver member requests.
+## Author: Men with Fancy Hats
+## Version: 0.1.0
+## SavedVariables: GuildBankSyncDB
+## IconTexture: Interface\Icons\INV_Misc_Bag_10
+## AddonCompartmentFunc: GuildBankSync_Toggle
+
+Inbox.lua
+Logic.lua
+Core.lua
+Bank.lua
+Deliver.lua
+UI.lua

@@ -25,7 +25,7 @@ The game only saves and loads addon data on **/reload** and at login or logout, 
 1. Claim it from the Discord message or the website, then reload.
 2. At the guild bank, press **Take from bank**. It takes exactly what's needed, splitting stacks if necessary.
 3. At a mailbox, press **Fill mail** and check it, then press Send. Or open a trade with the member, press **Fill trade**, and accept as usual.
-4. Reload. The website marks the request as delivered.
+4. Press **OK** when the addon offers to reload. The website then marks the request as delivered. With more to deliver, choose **Later** and reload once at the end.
 
 You can also move everything by hand; the addon still notices. `/gbs` opens the window at any time.
 

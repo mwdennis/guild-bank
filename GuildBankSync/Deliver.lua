@@ -10,10 +10,38 @@ local MAX_TRADE = 6
 
 -- ---------- Recording deliveries ----------
 
+-- Offered after a delivery, because the website only hears about it when the interface reloads.
+StaticPopupDialogs["GUILDBANKSYNC_RELOAD"] = {
+  text = "%s\n\nReload your interface now to update the website?%s",
+  button1 = OKAY,
+  button2 = "Later",
+  OnAccept = function() ReloadUI() end,
+  timeout = 0,
+  whileDead = true,
+  hideOnEscape = true,
+}
+
+--- `what` says what was delivered. Mentions requests whose items are still in your bags, so
+--- one reload can cover them all.
+local function OfferReload(what)
+  local waiting = 0
+  for _, r in ipairs(ns.Requests()) do
+    for _, i in ipairs(r.items) do
+      if i.pulled > i.delivered then waiting = waiting + 1; break end
+    end
+  end
+  local more = ""
+  if waiting > 0 then
+    more = ("\n\nYou still have items to deliver for %d %s. You can finish first and reload once at the end."):format(
+      waiting, waiting == 1 and "request" or "requests")
+  end
+  StaticPopup_Show("GUILDBANKSYNC_RELOAD", what, more)
+end
+
 --- given: { [key] = count }. Only bank items are recorded, never your own things.
 local function RecordDelivery(kind, to, given, cod)
   if not to or to == "" or not ns.InOurGuild() then return end
-  local held, told = ns.Held(), {}
+  local held, told, recorded = ns.Held(), {}, false
   for key, n in pairs(given) do
     local alloc, shared = Logic.Allocate(ns.Requests(), key, n, "deliver", to, Deliver.lastId)
     local mine = held[key]
@@ -24,16 +52,23 @@ local function RecordDelivery(kind, to, given, cod)
         if mine.n <= 0 then held[key] = nil end
       end
       ns.Record({ type = kind, to = to, key = key, count = count, tab = mine and mine.tab, alloc = alloc, cod = cod })
+      recorded = true
       cod = nil -- one payment per mail, so note it once
       for _, a in ipairs(alloc) do told[a.req] = true end
     end
   end
+  if not recorded then return end
+  local lines = {}
   for id in pairs(told) do
     local left = false
     for _, r in ipairs(ns.Requests()) do left = left or r.id == id end
-    ns.Print(left and ("Part of request #%d delivered to %s."):format(id, to)
-      or ("Request #%d delivered to %s. The website updates after your next /reload or logout."):format(id, to))
+    lines[#lines + 1] = (left and "Part of request #%d delivered to %s." or "Request #%d delivered to %s."):format(id, to)
   end
+  table.sort(lines)
+  -- No match can simply mean the request was claimed since the last reload; the website works that out.
+  if #lines == 0 then lines[1] = ("Guild bank items delivered to %s."):format(to) end
+  for _, line in ipairs(lines) do ns.Print(line) end
+  OfferReload(table.concat(lines, "\n"))
 end
 
 local function AddUp(given, key, count)

@@ -177,7 +177,9 @@ function W.New(opts)
   E.C_EncodingUtil = { SerializeJSON = json.encode, DeserializeJSON = json.decode, EncodeBase64 = b64, DecodeBase64 = unb64 }
   E.UnitName = function(u) local n = u == "player" and opts.player or G.partner; if n then return n:match("^(%S+) ?(.*)$") end end
   E.GetGuildInfo = function() return opts.guild end
-  E.ReloadUI = function() end
+  E.OKAY, E.StaticPopupDialogs, G.reloads = "Okay", {}, 0
+  E.ReloadUI = function() G.reloads = G.reloads + 1 end
+  E.StaticPopup_Show = function(name, a, b) G.popup = { name = name, text = E.StaticPopupDialogs[name].text:format(a, b) } end
   E.hooksecurefunc = function(name, fn)
     local old = E[name]
     E[name] = function(...) old(...); fn(...) end

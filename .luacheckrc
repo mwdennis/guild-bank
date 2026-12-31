@@ -6,7 +6,7 @@ ignore = {
 
 globals = {
   "GuildBankSyncDB", "GuildBankSync_Toggle",
-  "SLASH_GUILDBANKSYNC1", "SLASH_GUILDBANKSYNC2", "SlashCmdList",
+  "SLASH_GUILDBANKSYNC1", "SLASH_GUILDBANKSYNC2", "SlashCmdList", "StaticPopupDialogs",
 }
 
 read_globals = {
@@ -15,8 +15,8 @@ read_globals = {
   "GameTooltip", "GetGuildBankItemInfo", "GetGuildBankItemLink", "GetGuildBankTabInfo", "GetGuildBankTransaction", "GetGuildInfo",
   "GetNumGuildBankTabs", "GetNumGuildBankTransactions", "GetSendMailItem", "GetSendMailItemLink", "GetServerTime", "GetTime",
   "GetTradePlayerItemInfo", "GetTradePlayerItemLink", "HasSendMailItem", "MailFrameTab_OnClick", "NUM_BAG_SLOTS",
-  "NUM_TOTAL_EQUIPPED_BAG_SLOTS", "QueryGuildBankLog", "QueryGuildBankTab", "ReloadUI", "SendMailNameEditBox", "SendMailSubjectEditBox",
-  "SplitGuildBankItem", "UIParent", "UISpecialFrames", "UNKNOWN", "UnitName", "date", "hooksecurefunc", "issecretvalue", "strtrim", "tinsert",
+  "NUM_TOTAL_EQUIPPED_BAG_SLOTS", "OKAY", "QueryGuildBankLog", "QueryGuildBankTab", "ReloadUI", "SendMailNameEditBox", "SendMailSubjectEditBox",
+  "SplitGuildBankItem", "StaticPopup_Show", "UIParent", "UISpecialFrames", "UNKNOWN", "UnitName", "date", "hooksecurefunc", "issecretvalue", "strtrim", "tinsert",
 }
 
 files["spec/"] = { ignore = { "212", "431", "432" } } -- the pretend game reuses short names

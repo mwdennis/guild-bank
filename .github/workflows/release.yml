@@ -1,6 +1,8 @@
 name: Release
 
-# Push a tag like v0.1.0 to build the addon zip and the Windows app and attach both to a GitHub release.
+# Builds the addon zip and the Windows app for each new version tag, such as v0.1.0, and attaches
+# both to that version's GitHub release. Works whether the tag was pushed with git or made by
+# publishing a release on the GitHub website.
 on:
   push:
     tags: ["v*"]
@@ -28,4 +30,11 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create ${{ github.ref_name }} GuildBankSync-addon.zip app/bin/Release/net48/GuildBankSync.exe --generate-notes
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $files = "GuildBankSync-addon.zip", "app/bin/Release/net48/GuildBankSync.exe"
+          $existing = gh release list --limit 100 --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE) { exit 1 }
+          if ($existing -contains $tag) { gh release upload $tag $files --clobber }
+          else { gh release create $tag $files --generate-notes }
+          exit $LASTEXITCODE
